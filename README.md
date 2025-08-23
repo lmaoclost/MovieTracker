@@ -83,4 +83,4 @@ Esse projeto está sob a licença MIT. Veja o arquivo [LICENSE](https://github.c
 
 ---
 
-Feito com :heartpulse:
+Feito com :heartpulse: por [Renan Oliveira](https://github.com/lmaoclost)
