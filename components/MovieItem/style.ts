@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   movieContainer: {
-    backgroundColor: '#1C1C1E',
+    backgroundColor: '#353941',
     padding: 16,
     marginVertical: 8,
     marginHorizontal: 16,
@@ -10,11 +10,22 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  cardContainer: {
+    position: "relative"
+  },
+  IsFavoriteStarContainer: {
+    position: 'absolute',
+    top: -30,
+    right: -220,
+    backgroundColor: 'rgba(255,255,255,0.7)',
+    borderRadius: 20,
+    padding: 6,
+    zIndex: 2,
+  },
   poster: {
     width: 80,
     height: 120,
     borderRadius: 8,
-    backgroundColor: '#333',
     marginRight: 16,
   },
   movieInfo: {
@@ -36,16 +47,17 @@ export const styles = StyleSheet.create({
     marginTop: 8,
   },
   button: {
-    backgroundColor: '#31CF67',
+    backgroundColor: '#5F85DB',
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 8,
     marginTop: 12,
     alignSelf: 'flex-start',
+    width: "100%",
   },
   buttonText: {
     color: '#FFFFFF',
     fontWeight: 'bold',
     textAlign: 'center',
-  },
+  }
 });

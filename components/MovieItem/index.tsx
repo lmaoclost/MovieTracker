@@ -1,27 +1,30 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Image, TouchableOpacity } from "react-native";
+import { useRouter } from "expo-router";
 import { Movie } from "@/@types/movie";
 import { handleOpenLink } from "../../utils/handleOpenLink";
+import { isFavorited, addFavorite, removeFavorite } from "../../utils/storage";
 import { styles } from "./style";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useRouter } from "expo-router";
+import IsFavoriteStar from "../IsFavoriteStar";
 
 export function MovieItem({ movie }: { movie: Movie }) {
   const [isFavorite, setIsFavorite] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
-    AsyncStorage.getItem(`favorite_${movie.imdbID}`).then((fav) => {
-      setIsFavorite(!!fav);
-    });
-  }, []);
+    async function checkFavorite() {
+      const fav = await isFavorited(movie.imdbID);
+      setIsFavorite(fav);
+    }
+    checkFavorite();
+  }, [movie.imdbID]);
 
   async function toggleFavorite() {
     if (isFavorite) {
-      await AsyncStorage.removeItem(`favorite_${movie.imdbID}`);
+      await removeFavorite(movie.imdbID);
       setIsFavorite(false);
     } else {
-      await AsyncStorage.setItem(`favorite_${movie.imdbID}`, JSON.stringify(movie));
+      await addFavorite(movie);
       setIsFavorite(true);
     }
   }
@@ -35,21 +38,13 @@ export function MovieItem({ movie }: { movie: Movie }) {
 
   return (
     <View style={styles.movieContainer}>
-      <View style={{ position: "relative" }}>
+      <View style={styles.cardContainer}>
         <Image source={{ uri: movie.Poster }} style={styles.poster} resizeMode="cover" />
         <TouchableOpacity
           onPress={toggleFavorite}
-          style={{
-            position: "absolute",
-            top: 10,
-            right: 10,
-            backgroundColor: "rgba(255,255,255,0.7)",
-            borderRadius: 20,
-            padding: 6,
-            zIndex: 2,
-          }}
+          style={styles.IsFavoriteStarContainer}
         >
-          <Text style={{ fontSize: 24 }}>{isFavorite ? "⭐" : "☆"}</Text>
+          <IsFavoriteStar isFavorite={isFavorite} />
         </TouchableOpacity>
       </View>
 

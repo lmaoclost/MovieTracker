@@ -5,7 +5,6 @@ export async function api(searchParam: string, options?: RequestInit) {
   const paramType = searchParam.startsWith('tt') ? 'i' : 't';
 
   const url = `${BASE_URL}?apikey=${API_KEY}&${paramType}=${encodeURIComponent(searchParam)}`;
-  console.log(url)
   const response = await fetch(url, options);
 
   if (!response.ok) {

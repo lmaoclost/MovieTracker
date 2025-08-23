@@ -3,7 +3,7 @@ import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   navBar: {
-    backgroundColor: "#31CF67",
+    backgroundColor: "#5F85DB",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",

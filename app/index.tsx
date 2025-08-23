@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Alert, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { api } from "../services/api";
 import { useRouter } from "expo-router";
-import { styles } from "../styles/style";
+import { styles } from "../styles/index.style";
 
 export default function Home() {
   const [movieSearch, setMovieSearch] = useState("");
@@ -49,7 +49,7 @@ export default function Home() {
         </TouchableOpacity>
       </View>
       <TouchableOpacity
-        style={styles.button}
+        style={styles.favoriteButton}
         onPress={handleGoToFavorites}
       >
         <Text style={styles.buttonText}>Meus favoritos</Text>

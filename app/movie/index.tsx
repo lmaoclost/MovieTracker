@@ -2,8 +2,9 @@
 import { useRoute } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
 import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { styles } from "../../styles/index.style";
+import { isFavorited, addFavorite, removeFavorite } from "../../utils/storage";
+import IsFavoriteStar from "../../components/IsFavoriteStar";
+import { styles } from "../../styles/movie.style";
 import { Movie } from "@/@types/movie";
 
 export default function MovieDetails() {
@@ -12,21 +13,23 @@ export default function MovieDetails() {
 
   const [isFavorite, setIsFavorite] = useState(false);
 
+  useEffect(() => {
+    async function checkFavorite() {
+      const fav = await isFavorited(movie.imdbID);
+      setIsFavorite(fav);
+    }
+    checkFavorite();
+  }, [movie.imdbID]);
+
   async function toggleFavorite() {
     if (isFavorite) {
-      await AsyncStorage.removeItem(`favorite_${movie.imdbID}`);
+      await removeFavorite(movie.imdbID);
       setIsFavorite(false);
     } else {
-      await AsyncStorage.setItem(`favorite_${movie.imdbID}`, JSON.stringify(movie));
+      await addFavorite(movie);
       setIsFavorite(true);
     }
   }
-
-  useEffect(() => {
-    AsyncStorage.getItem(`favorite_${movie.imdbID}`).then((fav) => {
-      setIsFavorite(!!fav);
-    });
-  }, []);
 
   return (
     <>
@@ -35,17 +38,10 @@ export default function MovieDetails() {
           <Text style={styles.title}>{movie.Title} ({movie.Year})</Text>
           <Image source={{ uri: movie.Poster }} style={styles.poster} resizeMode="contain" />
           <TouchableOpacity
+            style={styles.IsFavoriteStarContainer}
             onPress={toggleFavorite}
-            style={{
-              position: "absolute",
-              top: 10,
-              right: 10,
-              backgroundColor: "rgba(255,255,255,0.7)",
-              borderRadius: 20,
-              padding: 6,
-            }}
           >
-            <Text style={{ fontSize: 28 }}>{isFavorite ? "⭐" : "☆"}</Text>
+            <IsFavoriteStar isFavorite={isFavorite} />
           </TouchableOpacity>
           <Text style={styles.label}>Diretor:</Text>
           <Text style={styles.value}>{movie.Director}</Text>
